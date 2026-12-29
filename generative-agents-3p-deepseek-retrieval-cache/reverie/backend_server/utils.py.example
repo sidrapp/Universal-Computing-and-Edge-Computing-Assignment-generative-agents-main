@@ -1,0 +1,37 @@
+import os
+
+# DeepSeek chat API. Read the key from the environment; never store it in this file.
+# Official OpenAI-compatible base: https://api.deepseek.com
+openai_api_key = os.environ.get("DEEPSEEK_API_KEY", "")
+openai_api_base = os.environ.get("DEEPSEEK_API_BASE", "https://api.deepseek.com")
+chat_model = os.environ.get("DEEPSEEK_CHAT_MODEL", "deepseek-flash")
+key_owner = os.environ.get("DEEPSEEK_KEY_OWNER", "user")
+
+# DeepSeek has no public embeddings API, so memory retrieval uses a local model.
+embedding_backend = "local"
+embedding_model = os.environ.get(
+    "LOCAL_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
+)
+
+# Semantic retrieval cache around official new_retrieve.
+# Set USE_RETRIEVAL_CACHE=0 for a baseline run that is identical to official retrieve.
+use_retrieval_cache = os.environ.get("USE_RETRIEVAL_CACHE", "1").lower() not in (
+    "0", "false", "no", "off"
+)
+# Cosine similarity threshold for cache hits. Suggested sweep: 0.85, 0.90, 0.95.
+retrieval_cache_threshold = float(os.environ.get("RETRIEVAL_CACHE_THRESHOLD", "0.90"))
+# Per-persona LRU size and wall-clock TTL in seconds.
+retrieval_cache_max_size = int(os.environ.get("RETRIEVAL_CACHE_MAX_SIZE", "128"))
+retrieval_cache_ttl_sec = float(os.environ.get("RETRIEVAL_CACHE_TTL_SEC", "3600"))
+
+
+maze_assets_loc = "../../environment/frontend_server/static_dirs/assets"
+env_matrix = f"{maze_assets_loc}/the_ville/matrix"
+env_visuals = f"{maze_assets_loc}/the_ville/visuals"
+
+fs_storage = "../../environment/frontend_server/storage"
+fs_temp_storage = "../../environment/frontend_server/temp_storage"
+
+collision_block_id = "32125"
+
+debug = True
